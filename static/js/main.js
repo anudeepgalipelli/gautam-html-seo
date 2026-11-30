@@ -573,22 +573,6 @@
   }
 
   /* ============================================
-     CONTACT FORM
-     ============================================ */
-  const contactForm = $('#contactForm');
-  if (contactForm) {
-    on(contactForm, 'submit', (e) => {
-      e.preventDefault();
-      const submitText = $('#submitText');
-      if (submitText) submitText.textContent = 'Message Sent!';
-      contactForm.reset();
-      setTimeout(() => {
-        if (submitText) submitText.textContent = 'Send Message';
-      }, 3000);
-    });
-  }
-
-  /* ============================================
      DYNAMIC FOOTER YEAR
      ============================================ */
   const yearEl = $('#footerYear');

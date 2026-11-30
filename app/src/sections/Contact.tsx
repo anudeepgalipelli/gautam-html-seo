@@ -1,14 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Send, Phone, Mail, MapPin, Clock, Calendar } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, Calendar } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Contact() {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
-  const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -25,25 +23,13 @@ export default function Contact() {
         ease: 'power3.out',
       });
 
-      gsap.from('.contact-form', {
-        scrollTrigger: {
-          trigger: '.contact-form',
-          start: 'top 85%',
-          toggleActions: 'play none none none',
-        },
-        x: -40,
-        opacity: 0,
-        duration: 0.8,
-        ease: 'power3.out',
-      });
-
       gsap.from('.contact-info', {
         scrollTrigger: {
           trigger: '.contact-info',
           start: 'top 85%',
           toggleActions: 'play none none none',
         },
-        x: 40,
+        y: 30,
         opacity: 0,
         duration: 0.8,
         ease: 'power3.out',
@@ -52,14 +38,6 @@ export default function Contact() {
 
     return () => ctx.revert();
   }, []);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    console.log('Form submitted:', formData);
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 3000);
-    setFormData({ name: '', email: '', phone: '', message: '' });
-  };
 
   return (
     <section
@@ -78,77 +56,11 @@ export default function Contact() {
               Get in <span className="text-[#10B981] dark:text-[#FFD23F]">Touch</span>
             </h2>
             <p className="contact-header mt-4 text-white/70 dark:text-slate-400 max-w-2xl mx-auto">
-              Ready to take the first step towards better health? Book an appointment
-              or send us a message.
+              Ready to take the first step towards better health? Book an appointment online or reach out directly.
             </p>
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-12">
-            {/* Contact Form */}
-            <div className="contact-form">
-              <form onSubmit={handleSubmit} className="bg-white/10 dark:bg-[#111111]/80 backdrop-blur-sm rounded-2xl p-8 border border-white/10 dark:border-[#222222]">
-                <h3 className="text-xl font-bold text-white dark:text-white mb-6">Send a Message</h3>
-
-                <div className="space-y-4">
-                  <div>
-                    <label className="block text-white/80 dark:text-slate-300 text-sm mb-2">Full Name</label>
-                    <input
-                      type="text"
-                      required
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full px-4 py-3 bg-white/10 dark:bg-[#0A0A0A] border border-white/20 dark:border-[#333333] rounded-xl text-white dark:text-white placeholder-white/40 dark:placeholder-slate-500 focus:outline-none focus:border-[#10B981] dark:focus:border-[#FFD23F] transition-colors"
-                      placeholder="Your full name"
-                    />
-                  </div>
-
-                  <div className="grid sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-white/80 dark:text-slate-300 text-sm mb-2">Email</label>
-                      <input
-                        type="email"
-                        required
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full px-4 py-3 bg-white/10 dark:bg-[#0A0A0A] border border-white/20 dark:border-[#333333] rounded-xl text-white dark:text-white placeholder-white/40 dark:placeholder-slate-500 focus:outline-none focus:border-[#10B981] dark:focus:border-[#FFD23F] transition-colors"
-                        placeholder="your@email.com"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-white/80 dark:text-slate-300 text-sm mb-2">Phone</label>
-                      <input
-                        type="tel"
-                        value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full px-4 py-3 bg-white/10 dark:bg-[#0A0A0A] border border-white/20 dark:border-[#333333] rounded-xl text-white dark:text-white placeholder-white/40 dark:placeholder-slate-500 focus:outline-none focus:border-[#10B981] dark:focus:border-[#FFD23F] transition-colors"
-                        placeholder="+91 XXXXX XXXXX"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-white/80 dark:text-slate-300 text-sm mb-2">Message</label>
-                    <textarea
-                      required
-                      rows={4}
-                      value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full px-4 py-3 bg-white/10 dark:bg-[#0A0A0A] border border-white/20 dark:border-[#333333] rounded-xl text-white dark:text-white placeholder-white/40 dark:placeholder-slate-500 focus:outline-none focus:border-[#10B981] dark:focus:border-[#FFD23F] transition-colors resize-none"
-                      placeholder="Describe your symptoms or inquiry..."
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="w-full btn-primary flex items-center justify-center gap-2 py-4"
-                  >
-                    <Send className="w-5 h-5" />
-                    {submitted ? 'Message Sent!' : 'Send Message'}
-                  </button>
-                </div>
-              </form>
-            </div>
-
+          <div className="max-w-2xl mx-auto">
             {/* Contact Info */}
             <div className="contact-info space-y-6">
               {/* Quick Booking CTA */}
